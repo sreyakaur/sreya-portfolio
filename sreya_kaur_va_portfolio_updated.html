@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sreya Kaur (Ghosh) — Virtual Assistant</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #1a1f2e;
+    --navy2:  #222840;
+    --cream:  #f5f0e8;
+    --cream2: #e8e0d0;
+    --terra:  #c4612d;
+    --gold:   #d4a847;
+    --forest: #0b4f46;
+    --muted:  #8a8fa8;
+    --rule:   #2e3450;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(26, 31, 46, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--terra); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    color: var(--muted); font-size: 0.8rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 48px 80px;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--terra);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1.5px; background: var(--terra);
+  }
+  .hero-name {
+    font-family: 'Lora', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700; line-height: 1.05;
+    color: var(--cream); margin-bottom: 8px;
+  }
+  .hero-name .last { color: var(--terra); }
+  .hero-sub {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--gold); margin-bottom: 32px; font-weight: 400;
+  }
+  .hero-desc {
+    max-width: 560px; font-size: 1rem; line-height: 1.75;
+    color: var(--cream2); margin-bottom: 48px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--terra); color: #fff;
+    padding: 14px 32px; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .hero-cta:hover { background: #a84e23; transform: translateY(-1px); }
+  .hero-cta-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid var(--rule); color: var(--cream2);
+    padding: 14px 32px; border-radius: 2px;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: none; margin-left: 16px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .hero-cta-ghost:hover { border-color: var(--cream2); color: var(--cream); }
+
+  /* TICKER */
+  .ticker-wrap {
+    margin: 60px 0 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 0; overflow: hidden;
+    position: relative;
+  }
+  .ticker-wrap::before, .ticker-wrap::after {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2;
+  }
+  .ticker-wrap::before { left: 0; background: linear-gradient(to right, var(--navy), transparent); }
+  .ticker-wrap::after  { right: 0; background: linear-gradient(to left,  var(--navy), transparent); }
+  .ticker {
+    display: flex; gap: 0;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0 24px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .ticker-item .dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--terra); flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker { animation: none; }
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--terra);
+    margin-bottom: 48px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+
+  /* WHAT I DO */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .service-card {
+    background: var(--navy);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+  .service-card:hover { background: var(--navy2); }
+  .service-icon {
+    font-size: 1.4rem; margin-bottom: 16px;
+  }
+  .service-title {
+    font-family: 'Lora', serif; font-size: 1.1rem; font-weight: 600;
+    color: var(--cream); margin-bottom: 10px;
+  }
+  .service-desc {
+    font-size: 0.85rem; line-height: 1.7; color: var(--muted);
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px; background: var(--rule);
+  }
+  .timeline-item {
+    padding-left: 32px; margin-bottom: 48px; position: relative;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -4px; top: 8px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--terra); border: 2px solid var(--navy);
+  }
+  .timeline-date {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--terra); margin-bottom: 6px;
+  }
+  .timeline-title {
+    font-family: 'Lora', serif; font-size: 1.05rem; font-weight: 600;
+    color: var(--cream); margin-bottom: 2px;
+  }
+  .timeline-company {
+    font-size: 0.82rem; color: var(--gold); font-style: italic;
+    margin-bottom: 10px;
+  }
+  .timeline-desc {
+    font-size: 0.85rem; line-height: 1.7; color: var(--muted);
+  }
+
+  /* TOOLS */
+  .tools-grid {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .tool-tag {
+    background: var(--navy2); border: 1px solid var(--rule);
+    padding: 7px 16px; border-radius: 2px;
+    font-size: 0.78rem; font-weight: 500; color: var(--cream2);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tool-tag:hover { border-color: var(--gold); color: var(--gold); }
+  .tool-tag.accent { border-color: var(--terra); color: var(--terra); }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--rule);
+    border: 1px solid var(--rule); margin-bottom: 80px;
+  }
+  .stat-card {
+    background: var(--navy); padding: 40px 32px; text-align: center;
+  }
+  .stat-number {
+    font-family: 'Lora', serif; font-size: 3rem; font-weight: 700;
+    color: var(--terra); line-height: 1; margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  /* CONTACT */
+  .contact-block {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: start;
+  }
+  .contact-headline {
+    font-family: 'Lora', serif; font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; line-height: 1.2; color: var(--cream); margin-bottom: 20px;
+  }
+  .contact-headline em { color: var(--terra); font-style: normal; }
+  .contact-text { font-size: 0.92rem; line-height: 1.75; color: var(--muted); margin-bottom: 32px; }
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 0.88rem; color: var(--cream2); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--terra); }
+  .contact-link-icon {
+    width: 36px; height: 36px; border: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; border-radius: 2px; flex-shrink: 0;
+    transition: border-color 0.2s;
+  }
+  .contact-link:hover .contact-link-icon { border-color: var(--terra); }
+  .availability-box {
+    background: var(--navy2); border: 1px solid var(--rule);
+    padding: 32px;
+  }
+  .avail-title {
+    font-family: 'Lora', serif; font-size: 1rem; font-weight: 600;
+    color: var(--cream); margin-bottom: 16px;
+  }
+  .avail-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--rule);
+    font-size: 0.82rem;
+  }
+  .avail-row:last-child { border-bottom: none; }
+  .avail-row .label { color: var(--muted); }
+  .avail-row .value { color: var(--cream2); font-weight: 500; }
+  .avail-badge {
+    display: inline-block; background: rgba(196,97,45,0.15);
+    border: 1px solid var(--terra); color: var(--terra);
+    padding: 4px 12px; border-radius: 2px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-top: 16px;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 32px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 100%; margin: 0;
+    font-size: 0.75rem; color: var(--muted);
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--terra); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 70px 24px; }
+    .hero-cta-ghost { display: none; }
+    .stats-row { grid-template-columns: 1fr; }
+    .contact-block { grid-template-columns: 1fr; gap: 48px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sreya <span>Kaur</span> (Ghosh)</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#experience">Experience</a>
+    <a href="#tools">Tools</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1100px;margin:0 auto;padding:0 48px;">
+  <div class="hero" style="padding-left:0;padding-right:0;">
+    <div class="hero-eyebrow">Virtual Assistant &amp; Operations</div>
+    <h1 class="hero-name">
+      Sreya<br><span class="last">Kaur.</span>
+    </h1>
+    <p class="hero-sub">Founder support · Inbox · Recruitment · AI tools · Design</p>
+    <p class="hero-desc">
+      I help founders and remote teams save 30+ hours a week by owning the execution
+      layer — email, admin, recruitment coordination, content, and the systems that
+      hold it all together. Three years running this independently, backed by a decade
+      in HR and operations at some of India's most respected organisations.
+    </p>
+    <div>
+      <a href="#contact" class="hero-cta">Work with me</a>
+      <a href="#experience" class="hero-cta-ghost">See my work</a>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <!-- items duplicated for seamless loop -->
+  </div>
+</div>
+
+<!-- STATS -->
+<section style="padding-top:80px;padding-bottom:0;">
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-number">10+</div>
+      <div class="stat-label">Years Professional Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">3+</div>
+      <div class="stat-label">Years Remote VA Practice</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">900+</div>
+      <div class="stat-label">Employee Org Supported (Siddha Group)</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What I do</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📥</div>
+      <div class="service-title">Inbox Management</div>
+      <div class="service-desc">Triage, prioritise, draft responses, and route emails so nothing falls through the cracks and your inbox never controls your day.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👥</div>
+      <div class="service-title">Recruitment Support</div>
+      <div class="service-desc">Job descriptions, CV screening, interview scheduling, offer coordination, and onboarding new hires — end to end.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📅</div>
+      <div class="service-title">Admin &amp; Scheduling</div>
+      <div class="service-desc">Calendar management, meeting booking, travel coordination, document drafting, and daily operational follow-up.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤖</div>
+      <div class="service-title">AI-Assisted Work</div>
+      <div class="service-desc">ChatGPT and Claude in my daily workflow — for drafting, research, summarising, and producing polished work faster than anyone without AI fluency can.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <div class="service-title">Design &amp; Content</div>
+      <div class="service-desc">Canva-based graphic design, visual brand assets, social content, and basic video creation for social media.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗂️</div>
+      <div class="service-title">Systems &amp; SOPs</div>
+      <div class="service-desc">Notion workspaces, Airtable CRMs, Google Drive structures, Zapier automations — so your team runs on systems, not heroics.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">Jul 2012 – Jul 2013</div>
+      <div class="timeline-title">Programming &amp; Systems Administration Assistant</div>
+      <div class="timeline-company">CESC Ltd. · Apprenticeship</div>
+      <div class="timeline-desc">One-year apprenticeship at one of India's leading integrated power utilities — data analysis, budget analysis, presentations, and systems administration. The analytical foundation that shapes my reporting and data work today.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Sep 2013 – Dec 2015</div>
+      <div class="timeline-title">HR &amp; Admin Executive</div>
+      <div class="timeline-company">Radiant</div>
+      <div class="timeline-desc">End-to-end recruitment lifecycle management, employee database maintenance, onboarding coordination, and HR policy implementation. Handled talent acquisition sourcing, employee grievance resolution, HR metrics reporting, and bridged management and employee relations through strategic HR initiatives.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Apr 2016 – Oct 2018</div>
+      <div class="timeline-title">Front Office cum Administration</div>
+      <div class="timeline-company">Emami Ltd.</div>
+      <div class="timeline-desc">2.5 years at one of India's largest FMCG companies — front-office and administration role with substantive HR responsibility including onboarding coordination, employee documentation, vendor management, and people processes for the office.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Feb 2017 – Jan 2021</div>
+      <div class="timeline-title">Senior Manager</div>
+      <div class="timeline-company">Just Lateral Thinking Solutions Pvt. Ltd. · Concurrent / Freelance</div>
+      <div class="timeline-desc">Four-year concurrent senior leadership engagement alongside full-time HR work — managed multi-stakeholder projects, coordinated team deliverables, and built interpersonal-process foundations that shaped my approach to founder and executive support.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Nov 2018 – May 2019</div>
+      <div class="timeline-title">Front Office cum Administration</div>
+      <div class="timeline-company">IndianOil Petronas Pvt. Ltd.</div>
+      <div class="timeline-desc">Administration and HR support role at a joint-venture energy organisation — onboarding documentation, leadership scheduling, vendor coordination, and inter-departmental operational support.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Aug 2019 – Nov 2021</div>
+      <div class="timeline-title">Assistant Manager — Human Resources</div>
+      <div class="timeline-company">Siddha Group · Promoted from Senior Executive HR (Aug 2019)</div>
+      <div class="timeline-desc">Owned HR and administrative operations for a 900+ employee real-estate company — recruitment coordination, onboarding, inbox and documentation management, policy drafting, compliance reporting, and HR dashboards for leadership. The largest organisational scale I have worked at.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Mar 2022 – Present</div>
+      <div class="timeline-title">Virtual Assistant &amp; Operations</div>
+      <div class="timeline-company">Independent · Remote</div>
+      <div class="timeline-desc">Supporting founders, consultants, and remote teams across India and internationally — inbox management, recruitment coordination, admin, AI-assisted content, Canva design, and operational systems. Daily coordination via WhatsApp, Slack, and virtual meetings.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-label">Tools &amp; Skills</div>
+  <div style="margin-bottom:32px;">
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:24px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;">Daily use</p>
+    <div class="tools-grid">
+      <span class="tool-tag accent">Gmail &amp; Google Workspace</span>
+      <span class="tool-tag accent">Notion</span>
+      <span class="tool-tag accent">Airtable</span>
+      <span class="tool-tag accent">ChatGPT</span>
+      <span class="tool-tag accent">Claude</span>
+      <span class="tool-tag accent">Canva</span>
+      <span class="tool-tag accent">Apollo</span>
+      <span class="tool-tag accent">Zapier</span>
+    </div>
+  </div>
+  <div>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:24px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;">Also comfortable with</p>
+    <div class="tools-grid">
+      <span class="tool-tag">Slack</span>
+      <span class="tool-tag">WhatsApp Business</span>
+      <span class="tool-tag">Zoom</span>
+      <span class="tool-tag">Loom</span>
+      <span class="tool-tag">Calendly</span>
+      <span class="tool-tag">Trello</span>
+      <span class="tool-tag">Microsoft Excel</span>
+      <span class="tool-tag">Microsoft Teams</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-block">
+    <div>
+      <h2 class="contact-headline">Let's work <em>together.</em></h2>
+      <p class="contact-text">Looking for a reliable, detail-oriented VA who can own your inbox, support your team, and actually get things done? I am available for full-time and long-term remote engagements.</p>
+      <div class="contact-links">
+        <a href="mailto:sreyaghosh007@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          sreyaghosh007@gmail.com
+        </a>
+
+        <a href="https://www.linkedin.com/in/sreya-kaur-4a91b892/" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          linkedin.com/in/sreya-kaur-4a91b892
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="availability-box">
+        <div class="avail-title">Availability</div>
+        <div class="avail-row">
+          <span class="label">Status</span>
+          <span class="value">Open to new roles</span>
+        </div>
+        <div class="avail-row">
+          <span class="label">Type</span>
+          <span class="value">Full-time · Long-term</span>
+        </div>
+        <div class="avail-row">
+          <span class="label">Location</span>
+          <span class="value">Remote · Kolkata, India</span>
+        </div>
+        <div class="avail-row">
+          <span class="label">Time zones</span>
+          <span class="value">IST · ET · EU</span>
+        </div>
+        <div class="avail-row">
+          <span class="label">WhatsApp</span>
+          <span class="value">Available during agreed hours</span>
+        </div>
+        <div class="avail-row">
+          <span class="label">Internet</span>
+          <span class="value">Reliable + backup</span>
+        </div>
+        <div class="avail-badge">● Available now</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Sreya Kaur (Ghosh) · Virtual Assistant &amp; Operations</span>
+  <span>Kolkata, India · <a href="mailto:sreyaghosh007@gmail.com">sreyaghosh007@gmail.com</a></span>
+</footer>
+
+<script>
+  // Build ticker content
+  const skills = [
+    "Email Inbox Management","Recruitment Coordination","Calendar Management",
+    "AI Tools (ChatGPT · Claude)","Canva Design","Notion Systems",
+    "Zapier Automation","Administrative Support","Airtable CRMs",
+    "Onboarding & Offboarding","Document Drafting","Google Workspace",
+    "Apollo Outreach","WhatsApp Coordination","Virtual Meetings",
+    "SOPs & Processes","Data Entry & Records","Video Content"
+  ];
+
+  const ticker = document.getElementById('ticker');
+  // Duplicate for seamless infinite scroll
+  const allSkills = [...skills, ...skills];
+  ticker.innerHTML = allSkills.map(s =>
+    `<span class="ticker-item"><span class="dot"></span>${s}</span>`
+  ).join('');
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .timeline-item, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
